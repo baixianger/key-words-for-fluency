@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Key Words for Fluency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SCREEN: Home -->
+<div id="screen-home" class="screen active">
+  <header class="home-header">
+    <div class="streak-badge">
+      <span class="streak-fire">🔥</span>
+      <span id="streak-count">0</span>
+    </div>
+    <div class="xp-badge">
+      <span>⭐</span>
+      <span id="xp-count">0</span>
+    </div>
+    <div class="hearts-badge">
+      <span id="hearts-display">❤️❤️❤️❤️❤️</span>
+    </div>
+  </header>
+
+  <div class="home-hero">
+    <div class="hero-icon">📚</div>
+    <h1>Key Words<br><span class="hero-accent">for Fluency</span></h1>
+    <p class="hero-sub">Pre-Intermediate · Collocation Practice</p>
+  </div>
+
+  <div class="continue-btn-wrap" id="continue-wrap" style="display:none">
+    <button class="btn-continue" id="btn-continue">▶ Continue</button>
+  </div>
+
+  <div class="sections-grid" id="sections-grid"></div>
+</div>
+
+<!-- SCREEN: Section Overview -->
+<div id="screen-section" class="screen">
+  <div class="screen-header">
+    <button class="btn-back" onclick="showHome()">←</button>
+    <div class="screen-title" id="section-title-header">Section</div>
+    <div></div>
+  </div>
+  <div class="section-hero" id="section-hero"></div>
+  <div class="words-list" id="words-list"></div>
+</div>
+
+<!-- SCREEN: Word Card (collocations) -->
+<div id="screen-word" class="screen">
+  <div class="screen-header">
+    <button class="btn-back" id="word-back-btn">←</button>
+    <div class="screen-title" id="word-title-header"></div>
+    <div class="word-progress-label" id="word-progress-label"></div>
+  </div>
+  <div class="word-card-area">
+    <div class="collocation-card" id="collocation-card">
+      <div class="card-word" id="card-word"></div>
+      <div class="card-collocations" id="card-collocations"></div>
+    </div>
+    <div class="card-hint">Tap to continue →</div>
+  </div>
+  <button class="btn-primary card-cta" id="card-cta-btn">Practice Now</button>
+</div>
+
+<!-- SCREEN: Exercise -->
+<div id="screen-exercise" class="screen">
+  <div class="screen-header">
+    <button class="btn-back" id="ex-back-btn">←</button>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="ex-progress-bar"></div>
+    </div>
+    <div class="hearts-small" id="ex-hearts">❤️❤️❤️❤️❤️</div>
+  </div>
+
+  <!-- Fill exercise -->
+  <div id="fill-exercise" class="exercise-area" style="display:none">
+    <div class="ex-type-label">Fill in the blank</div>
+    <div class="ex-sentence" id="fill-sentence"></div>
+    <div class="word-bank" id="word-bank"></div>
+    <div class="feedback-area" id="fill-feedback" style="display:none"></div>
+    <button class="btn-check" id="fill-check-btn" disabled>Check</button>
+  </div>
+
+  <!-- Match exercise -->
+  <div id="match-exercise" class="exercise-area" style="display:none">
+    <div class="ex-type-label">Match the pairs</div>
+    <div class="match-area" id="match-area"></div>
+    <div class="feedback-area" id="match-feedback" style="display:none"></div>
+    <button class="btn-check" id="match-check-btn" disabled>Check</button>
+  </div>
+</div>
+
+<!-- SCREEN: Word Complete -->
+<div id="screen-complete" class="screen">
+  <div class="complete-anim" id="complete-anim">🎉</div>
+  <h2 class="complete-title" id="complete-title">Word Complete!</h2>
+  <div class="xp-award" id="xp-award">+50 XP</div>
+  <div class="complete-stats" id="complete-stats"></div>
+  <button class="btn-primary" id="complete-next-btn">Continue</button>
+</div>
+
+<!-- SCREEN: Section Complete -->
+<div id="screen-section-complete" class="screen">
+  <div class="fireworks">🎊🏆🎊</div>
+  <h2 class="complete-title">Section Complete!</h2>
+  <div class="xp-award">+200 XP</div>
+  <div class="trophy-row" id="section-trophy"></div>
+  <button class="btn-primary" onclick="showHome()">Back to Home</button>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
